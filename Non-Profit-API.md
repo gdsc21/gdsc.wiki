@@ -12,7 +12,11 @@ Creates a user account, creates a document for the user, saves the passed data i
 * **npConfirmPassword**: _string - required_
 
 ### Response JSON:
-* **Token**: _string_ - An access token valid for 60 minutes.
+* **Token**: _string - status code_=200 - An access token valid for 60 minutes.
+### Response Error:
+* **Email Taken**: _status_=400 - _json_: {message: "Email is already taken"}
+* **Password**: _status_=500 - _json_: {error: password error message}
+* **Unknown Error**: _status_=500 - _json_: {error: error_message}
 
 
 # Logging In
@@ -25,3 +29,11 @@ Logs in the user with firebase and returns a JWT access token that is valid for 
 
 ### Response JSON:
 * **Token**: _string_ - An access token valid for 60 minutes.
+
+### Response Error:
+* **Invalid input**: _status_=400 - _json_: {errors: {npEmail: error_message, npPassword: error_message}}
+* **Unable to Login**: _status_403 - _json_: {error: error_message}
+
+# Retrieving non-profit profile
+### Get: "/get-non-profit"
+Retrieves the
