@@ -30,7 +30,7 @@ Logs in the user with firebase and returns a JWT access token that is valid for 
 ### Response JSON:
 * **Token**: _string - status_=200 - An access token valid for 60 minutes.
 * **Invalid input**: _status_=400 - _json_: {errors: {npEmail: error_message, npPassword: error_message}}
-* **Unable to Login**: _status_403 - _json_: {error: error_message}
+* **Unable to Login**: _status_=403 - _json_: {error: error_message}
 
 ### Response Error:
 
